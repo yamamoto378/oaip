@@ -3,11 +3,6 @@
 #include <cmath>
 using namespace std;
 
-struct Left {};
-struct Right {};
-struct Trapezoid {};
-struct Simpson {};
-
 double f(double x)
 {
     return pow(x, 4) + 3.2 * cos(x) - 2.4;
@@ -18,7 +13,7 @@ double F(double x)
     return pow(x, 5) / 5 + 3.2 * sin(x) - 2.4 * x;
 }
 
-double integral(Left method, double a, double b, int n)
+double leftRect(double a, double b, int n)
 {
     double h = (b - a) / n;
     double sum = 0;
@@ -27,7 +22,7 @@ double integral(Left method, double a, double b, int n)
     return h * sum;
 }
 
-double integral(Right method, double a, double b, int n)
+double rightRect(double a, double b, int n)
 {
     double h = (b - a) / n;
     double sum = 0;
@@ -36,7 +31,7 @@ double integral(Right method, double a, double b, int n)
     return h * sum;
 }
 
-double integral(Trapezoid method, double a, double b, int n)
+double trapezoid(double a, double b, int n)
 {
     double h = (b - a) / n;
     double sum = (f(a) + f(b)) / 2;
@@ -45,7 +40,7 @@ double integral(Trapezoid method, double a, double b, int n)
     return h * sum;
 }
 
-double integral(Simpson method, double a, double b, int n)
+double simpson(double a, double b, int n)
 {
     if (n % 2 != 0)
         n++;
@@ -80,10 +75,10 @@ int main()
     for (int i = 0; i < 2; i++)
     {
         cout << "n = " << n << endl;
-        cout << "Левые прямоугольники:  " << integral(Left(), a, b, n) << endl;
-        cout << "Правые прямоугольники: " << integral(Right(), a, b, n) << endl;
-        cout << "Трапеции:              " << integral(Trapezoid(), a, b, n) << endl;
-        cout << "Симпсон:               " << integral(Simpson(), a, b, n) << endl << endl;
+        cout << "Левые прямоугольники:  " << leftRect(a, b, n) << endl;
+        cout << "Правые прямоугольники: " << rightRect(a, b, n) << endl;
+        cout << "Трапеции:              " << trapezoid(a, b, n) << endl;
+        cout << "Симпсон:               " << simpson(a, b, n) << endl << endl;
         n = 10 * k;
     }
 
